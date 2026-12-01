@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Healthcheck
+  - A rust build is checked for `cargo-zigbuild` and `zig` only when its `command` is `zigbuild`, and `build.DependingBuilder`'s `Dependencies` takes the build it is asked about.
+
 ## v0.1.0 — 2026-12-01
 
 - Releases

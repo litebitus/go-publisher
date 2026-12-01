@@ -41,8 +41,12 @@ func init() {
 type Builder struct{}
 
 // Dependencies implements build.DependingBuilder.
-func (b *Builder) Dependencies() []string {
-	return []string{"cargo", "rustup", "cargo-zigbuild", "zig"}
+func (b *Builder) Dependencies(build config.Build) []string {
+	dependencies := []string{"cargo", "rustup"}
+	if build.Command == "zigbuild" {
+		dependencies = append(dependencies, "cargo-zigbuild", "zig")
+	}
+	return dependencies
 }
 
 // AllowConcurrentBuilds implements build.ConcurrentBuilder.

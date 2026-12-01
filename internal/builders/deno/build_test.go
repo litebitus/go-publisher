@@ -17,7 +17,7 @@ import (
 )
 
 func TestDependencies(t *testing.T) {
-	require.NotEmpty(t, Default.Dependencies())
+	require.NotEmpty(t, Default.Dependencies(config.Build{}))
 }
 
 func TestArchTemplateField(t *testing.T) {

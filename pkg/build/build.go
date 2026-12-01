@@ -40,7 +40,7 @@ func Dependencies(ctx *context.Context) []string {
 		if !ok {
 			continue
 		}
-		result = append(result, dep.Dependencies()...)
+		result = append(result, dep.Dependencies(build)...)
 	}
 	return result
 }
@@ -72,9 +72,10 @@ type Builder interface {
 	Parse(target string) (Target, error)
 }
 
-// DependingBuilder can be implemented by builders that have dependencies.
+// DependingBuilder can be implemented by builders that have dependencies,
+// which may depend on how the build is configured.
 type DependingBuilder interface {
-	Dependencies() []string
+	Dependencies(build config.Build) []string
 }
 
 // PreparedBuilder can be implemented to run something before all the actual

@@ -40,7 +40,7 @@ type Builder struct{}
 func (b *Builder) AllowConcurrentBuilds() bool { return false }
 
 // Dependencies implements build.DependingBuilder.
-func (b *Builder) Dependencies() []string {
+func (b *Builder) Dependencies(_ config.Build) []string {
 	return []string{"bun"}
 }
 

@@ -6,6 +6,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -33,6 +34,40 @@ func TestHealthcheckBlankSignerIsSkipped(t *testing.T) {
 	cmd := newHealthcheckCmd()
 	cmd.cmd.SetArgs([]string{"-f", "testdata/blank_tool.yml"})
 	require.NoError(t, cmd.cmd.Execute())
+}
+
+func TestHealthcheckChecksZigOnlyForARustZigbuild(t *testing.T) {
+	gitPath, err := exec.LookPath("git")
+	require.NoError(t, err)
+	fakeBin := t.TempDir()
+	for _, tool := range []string{"cargo", "rustup"} {
+		require.NoError(t, os.WriteFile(filepath.Join(fakeBin, tool), []byte("#!/bin/sh\n"), 0o755))
+	}
+	t.Setenv("PATH", strings.Join([]string{fakeBin, filepath.Dir(gitPath), "/usr/bin", "/bin"}, string(os.PathListSeparator)))
+
+	for command, expectedErr := range map[string]string{
+		"build":    "",
+		"zigbuild": "one or more checks failed",
+	} {
+		t.Run(command, func(t *testing.T) {
+			config := filepath.Join(t.TempDir(), "rust.yml")
+			require.NoError(t, os.WriteFile(config, []byte(`version: 2
+builds:
+  - builder: rust
+    command: `+command+`
+    targets:
+      - x86_64-unknown-linux-gnu
+`), 0o644))
+			cmd := newHealthcheckCmd()
+			cmd.cmd.SetArgs([]string{"-f", config, "--quiet"})
+			err := cmd.cmd.Execute()
+			if expectedErr == "" {
+				require.NoError(t, err)
+			} else {
+				require.EqualError(t, err, expectedErr)
+			}
+		})
+	}
 }
 
 func TestHealthcheckQuier(t *testing.T) {

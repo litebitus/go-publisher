@@ -35,7 +35,7 @@ func init() {
 type Builder struct{}
 
 // Dependencies implements build.DependingBuilder.
-func (b *Builder) Dependencies() []string {
+func (b *Builder) Dependencies(_ config.Build) []string {
 	return []string{"deno"}
 }
 

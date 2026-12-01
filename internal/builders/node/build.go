@@ -63,7 +63,7 @@ func (b *Builder) AllowConcurrentBuilds() bool { return true }
 // Dependencies implements build.DependingBuilder. The pipeline shells
 // out to `node --build-sea`, so the host must have a `node` ≥ v25.5
 // (LIEF-built) on PATH.
-func (b *Builder) Dependencies() []string {
+func (b *Builder) Dependencies(_ config.Build) []string {
 	return []string{"node"}
 }
 

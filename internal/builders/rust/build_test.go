@@ -23,7 +23,17 @@ func TestAllowConcurrentBuilds(t *testing.T) {
 }
 
 func TestDependencies(t *testing.T) {
-	require.NotEmpty(t, Default.Dependencies())
+	t.Run("zigbuild", func(t *testing.T) {
+		require.Equal(
+			t,
+			[]string{"cargo", "rustup", "cargo-zigbuild", "zig"},
+			Default.Dependencies(config.Build{Command: "zigbuild"}),
+		)
+	})
+
+	t.Run("build", func(t *testing.T) {
+		require.Equal(t, []string{"cargo", "rustup"}, Default.Dependencies(config.Build{Command: "build"}))
+	})
 }
 
 func TestWithDefaults(t *testing.T) {

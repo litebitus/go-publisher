@@ -24,7 +24,7 @@ import (
 )
 
 func TestDependencies(t *testing.T) {
-	require.Equal(t, []string{"node"}, Default.Dependencies())
+	require.Equal(t, []string{"node"}, Default.Dependencies(config.Build{}))
 }
 
 func TestAllowConcurrentBuilds(t *testing.T) {
