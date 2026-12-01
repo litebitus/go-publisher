@@ -71,10 +71,16 @@ Go and Node build and test the repo.
 | Target | Does |
 |---|---|
 | `make build` | runs the tests, then builds `bin/go-publisher` |
-| `make test` | `go vet`, a `gofmt` check, the Go tests with the race detector and a coverage floor, and the schemas loaded in the YAML DSL standard's JavaScript reader |
+| `make install-tools` | installs the pinned tools the tests run, listed in `scripts/test-tools.json`, into `.tools/` |
+| `make test` | the tool installer's tests, `go vet`, a `gofmt` check, the Go tests with the race detector and a coverage floor, and the schemas loaded in the YAML DSL standard's JavaScript reader, with `.tools/bin` on the `PATH` |
 | `make test-action` | installs the go-publisher release the action carries, as the action does, on this machine, and runs its `check` |
 
-The packagers' tests run their tools, such as snapcraft, flatpak, Zig, cosign and syft; the `Test` workflow installs them.
+A test that needs a tool fails when the tool is missing. Beside the tools `make install-tools` installs, a machine needs:
+
+- Go, Rust with `rustup`, Python 3.12 or later, GnuPG and Docker, with its daemon running.
+- On Linux, snapcraft, flatpak and flatpak-builder with the flatpak runtimes, alejandra and nixfmt. Their tests run only on Linux.
+
+The `Test` workflow installs the same tools. Its own action, `.github/actions/test-tools-cache`, keeps each pinned tool in a cache entry of its own, keyed by the tool, its version and the platform, so a changed version downloads that tool alone.
 
 ### Releases
 

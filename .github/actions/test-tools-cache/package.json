@@ -1,0 +1,9 @@
+{
+  "name": "test-tools-cache",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@actions/cache": "6.3.0",
+    "@actions/core": "3.0.1"
+  }
+}

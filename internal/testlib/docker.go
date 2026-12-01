@@ -2,7 +2,6 @@ package testlib
 
 import (
 	"context"
-	"os"
 	"os/exec"
 	"regexp"
 	"sync"
@@ -18,20 +17,17 @@ var (
 	dockerPool     *dockertest.Pool
 )
 
-// CheckDocker skips the test if docker is not running.
+// CheckDocker fails the test if docker is not running.
 func CheckDocker(tb testing.TB) {
 	tb.Helper()
 	CheckPath(tb, "docker")
 	if !IsDockerRunning(tb.Context()) {
-		tb.Skip("could not run 'docker ps'")
+		tb.Fatal("docker is not running: could not run 'docker ps'")
 	}
 }
 
 // IsDockerRunning executes a `docker ps` and returns true if it succeeds.
 func IsDockerRunning(ctx context.Context) bool {
-	if os.Getenv("CI") == "true" {
-		return true
-	}
 	return exec.CommandContext(ctx, "docker", "ps", "-q").Run() == nil
 }
 

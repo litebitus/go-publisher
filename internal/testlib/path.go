@@ -10,25 +10,16 @@ import (
 	"testing"
 )
 
-// CheckPath skips the test if the binary is not in PATH, unless CI=true.
-// In CI, the test runs without checking this prerequisite.
+// CheckPath fails the test if the binary is not in PATH.
 func CheckPath(tb testing.TB, cmd string) {
 	tb.Helper()
 	if !InPath(cmd) {
-		tb.Skipf("%s not in PATH", cmd)
+		tb.Fatalf("%s is not in PATH: make install-tools installs it, or it is a system tool to install", cmd)
 	}
 }
 
-// IsCI returns true if we have the "CI" environment variable set to true.
-func IsCI() bool {
-	return os.Getenv("CI") == "true"
-}
-
-// InPath returns true if the given cmd is in the PATH, or if CI is true.
+// InPath returns true if the given cmd is in the PATH.
 func InPath(cmd string) bool {
-	if IsCI() {
-		return true
-	}
 	_, err := exec.LookPath(cmd)
 	return err == nil
 }

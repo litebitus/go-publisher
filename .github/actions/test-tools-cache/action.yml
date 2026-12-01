@@ -1,0 +1,23 @@
+name: Test tools cache
+description: >-
+  Restores each pinned test tool from a cache entry of its own, and saves each
+  tool the job installed under its own entry.
+
+inputs:
+  tools-file:
+    description: The file that pins the test tools.
+    required: false
+    default: scripts/test-tools.json
+  tools-dir:
+    description: The directory the test tools are installed in.
+    required: false
+    default: .tools
+  installer:
+    description: The installer that lists each tool's install.
+    required: false
+    default: scripts/install_test_tools.py
+
+runs:
+  using: node24
+  main: restore_tools.mjs
+  post: save_tools.mjs

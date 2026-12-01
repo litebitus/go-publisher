@@ -49,10 +49,10 @@ jobs:
         with:
           install-only: true
 
-      - name: Install flatpak and makeself
+      - name: Install flatpak
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq makeself flatpak flatpak-builder
+          sudo apt-get install -yq flatpak flatpak-builder
 
       - name: Install the flatpak runtimes
         run: |
@@ -67,9 +67,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$HOME/.local/bin"
-          curl -fsSL -o "$HOME/.local/bin/alejandra" \
+          curl -fsSL --retry 3 --retry-all-errors -o "$HOME/.local/bin/alejandra" \
             https://github.com/kamadorueda/alejandra/releases/download/4.1.0/alejandra-x86_64-unknown-linux-musl
-          curl -fsSL -o "$HOME/.local/bin/nixfmt" \
+          curl -fsSL --retry 3 --retry-all-errors -o "$HOME/.local/bin/nixfmt" \
             https://github.com/NixOS/nixfmt/releases/download/v1.5.0/nixfmt
           echo "1f977b58dabc146d1f1c872272b5c3136b9f3152b41bc91a60ec2ad4eb3f70ad  $HOME/.local/bin/alejandra" | sha256sum -c -
           echo "aa029247ab89c897e2f3948463967553f902f86e86e3402fa28cb29c4a44f745  $HOME/.local/bin/nixfmt" | sha256sum -c -
@@ -81,43 +81,27 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Set up Node
-        uses: actions/setup-node@v7.1.0
+      - name: Set up Rust
+        run: rustup default stable
+
+      - name: Install the test tools cache's packages
+        run: npm ci --prefix .github/actions/test-tools-cache --no-audit --no-fund
+
+      - name: Restore each test tool from its cache
+        uses: ./.github/actions/test-tools-cache
+
+      - name: Install the test tools
+        run: make install-tools
+
+      - name: Read the pinned Node version
+        id: node
+        run: echo "version=$(jq -r '.node.version' scripts/test-tools.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the Node.js archives the node builder's tests download
+        uses: actions/cache@v6.1.0
         with:
-          node-version: "26.13.1"
-
-      - name: Set up Zig
-        uses: mlugg/setup-zig@v2.2.1
-        with:
-          version: "0.17.1"
-
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2.2.0
-
-      - name: Set up Deno
-        uses: denoland/setup-deno@v2.0.5
-
-      - name: Install cargo-binstall
-        uses: cargo-bins/cargo-binstall@v1.28.0
-
-      - name: Install cargo-zigbuild
-        run: |
-          rustup default stable
-          cargo binstall -y cargo-zigbuild
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v10.4.0
-
-      - name: Install poetry
-        run: uv tool install poetry
-
-      - name: Install cosign
-        uses: sigstore/cosign-installer@v4.1.4
-        with:
-          cosign-release: "v3.1.5"
-
-      - name: Install syft
-        uses: anchore/sbom-action/download-syft@v0.24.4
+          path: node_modules/.cache/go-publisher/nodedist
+          key: nodedist-${{ steps.node.outputs.version }}-${{ runner.os }}-${{ runner.arch }}
 
       - name: Test
         run: make test

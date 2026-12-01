@@ -1136,6 +1136,7 @@ func TestFormat(t *testing.T) {
 							baz = "qux";	}`
 
 	t.Run("alejandra", func(t *testing.T) {
+		testlib.OnlyOnLinux(t, "alejandra has no release build for this OS")
 		testlib.CheckPath(t, "alejandra")
 
 		ctx := testctx.Wrap(t.Context())
@@ -1150,6 +1151,7 @@ func TestFormat(t *testing.T) {
 	})
 
 	t.Run("nixfmt", func(t *testing.T) {
+		testlib.OnlyOnLinux(t, "nixfmt has no release build for this OS")
 		testlib.CheckPath(t, "nixfmt")
 
 		ctx := testctx.Wrap(t.Context())
@@ -1164,6 +1166,7 @@ func TestFormat(t *testing.T) {
 	})
 
 	t.Run("invalid file", func(t *testing.T) {
+		testlib.OnlyOnLinux(t, "nixfmt has no release build for this OS")
 		testlib.CheckPath(t, "nixfmt")
 
 		ctx := testctx.Wrap(t.Context())

@@ -1,6 +1,7 @@
 package testlib
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -32,43 +33,34 @@ func TestSharedZigCache(t *testing.T) {
 	}
 }
 
+type fatalRecorder struct {
+	testing.TB
+	fatalMessage string
+}
+
+func (recorder *fatalRecorder) Helper() {}
+
+func (recorder *fatalRecorder) Fatalf(format string, args ...any) {
+	recorder.fatalMessage = fmt.Sprintf(format, args...)
+}
+
 func TestCheckPath(t *testing.T) {
-	requireSkipped := func(tb testing.TB, skipped bool) {
-		tb.Helper()
-		t.Cleanup(func() {
-			require.Equalf(tb, skipped, tb.Skipped(), "expected skipped to be %v", skipped)
-		})
-	}
-
-	t.Run("local", func(t *testing.T) {
-		t.Setenv("CI", "false")
-
-		t.Run("in path", func(t *testing.T) {
-			requireSkipped(t, false)
-			if IsWindows() {
-				CheckPath(t, "cmd.exe")
-			} else {
-				CheckPath(t, "echo")
-			}
-		})
-
-		t.Run("not in path", func(t *testing.T) {
-			requireSkipped(t, true)
-			CheckPath(t, "do-not-exist")
-		})
+	t.Run("in path", func(t *testing.T) {
+		recorder := &fatalRecorder{TB: t}
+		if IsWindows() {
+			CheckPath(recorder, "cmd.exe")
+		} else {
+			CheckPath(recorder, "echo")
+		}
+		require.Empty(t, recorder.fatalMessage)
 	})
 
-	t.Run("CI", func(t *testing.T) {
-		t.Setenv("CI", "true")
-
-		t.Run("in path on CI", func(t *testing.T) {
-			requireSkipped(t, false)
-			CheckPath(t, "echo")
-		})
-
-		t.Run("not in path on CI", func(t *testing.T) {
-			requireSkipped(t, false)
-			CheckPath(t, "do-not-exist")
-		})
+	t.Run("not in path fails, on CI or not", func(t *testing.T) {
+		for _, ci := range []string{"false", "true"} {
+			t.Setenv("CI", ci)
+			recorder := &fatalRecorder{TB: t}
+			CheckPath(recorder, "do-not-exist")
+			require.Contains(t, recorder.fatalMessage, "do-not-exist is not in PATH")
+		}
 	})
 }

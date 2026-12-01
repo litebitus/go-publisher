@@ -1,0 +1,201 @@
+{
+  "cosign": {
+    "version": "3.1.6",
+    "format": "binary",
+    "binaries": {"cosign": "cosign"},
+    "platforms": {
+      "darwin-arm64": {
+        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-darwin-arm64",
+        "sha256": "0ce6045c42e9f21427b3a8b70d54b130ca35cdd88a38358cc303fc6fec7366ba"
+      },
+      "darwin-amd64": {
+        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-darwin-amd64",
+        "sha256": "a91eebd5824c1d40a2f3fb730a65f470ec0acf99e5c63dc7b79c322eeb9b5549"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-arm64",
+        "sha256": "bbb2ebc765f483cf9fac42da8763dddc2b55b350ee12ea0c44a520a6d6d52334"
+      },
+      "linux-amd64": {
+        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.6/cosign-linux-amd64",
+        "sha256": "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6"
+      }
+    }
+  },
+  "syft": {
+    "version": "1.57.2",
+    "format": "tar",
+    "binaries": {"syft": "**/syft"},
+    "platforms": {
+      "darwin-arm64": {
+        "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_darwin_arm64.tar.gz",
+        "sha256": "38afbcc03a9d9afac2d7572432fd2c435e051e03930582ea90f4710ffb515224"
+      },
+      "darwin-amd64": {
+        "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_darwin_amd64.tar.gz",
+        "sha256": "73c6100bc43fbcc1c99aed3428d859c6289c4076be7e296dde7e427324c15908"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_arm64.tar.gz",
+        "sha256": "8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6"
+      },
+      "linux-amd64": {
+        "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz",
+        "sha256": "ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b"
+      }
+    }
+  },
+  "zig": {
+    "version": "0.17.1",
+    "format": "tar",
+    "binaries": {"zig": "*/zig"},
+    "platforms": {
+      "darwin-arm64": {
+        "url": "https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz",
+        "sha256": "75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d"
+      },
+      "darwin-amd64": {
+        "url": "https://ziglang.org/download/0.17.1/zig-x86_64-macos-0.17.1.tar.xz",
+        "sha256": "9af07b20319fbd0c92ee46ad23e81d6a782b1aaea2cfb8dcbff35f1d2c7ddbb7"
+      },
+      "linux-arm64": {
+        "url": "https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz",
+        "sha256": "a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795"
+      },
+      "linux-amd64": {
+        "url": "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz",
+        "sha256": "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a"
+      }
+    }
+  },
+  "node": {
+    "version": "26.14.0",
+    "format": "tar",
+    "binaries": {"node": "*/bin/node", "npm": "*/bin/npm", "npx": "*/bin/npx"},
+    "platforms": {
+      "darwin-arm64": {
+        "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.xz",
+        "sha256": "57b68150e469154b550b3c7cc37311c53daeeb8517641d601e40c53e4c8ce26a"
+      },
+      "darwin-amd64": {
+        "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-x64.tar.xz",
+        "sha256": "01aaf60d9c3b1c31f455775aa9d5412505b1de6298e50ce1d5d9adb3f2076b1a"
+      },
+      "linux-arm64": {
+        "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.xz",
+        "sha256": "99064162db575e6a4cf77a6c34ea278b41d535808078766ec6ebd833915e872b"
+      },
+      "linux-amd64": {
+        "url": "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.xz",
+        "sha256": "9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1"
+      }
+    }
+  },
+  "bun": {
+    "version": "1.4.5",
+    "format": "zip",
+    "binaries": {"bun": "*/bun"},
+    "platforms": {
+      "darwin-arm64": {
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip",
+        "sha256": "b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10"
+      },
+      "darwin-amd64": {
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64.zip",
+        "sha256": "a4972e778cce4b6a194d7d289f326aa61576d71d80b7a53e9da2f3739566e5fd"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip",
+        "sha256": "18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84"
+      },
+      "linux-amd64": {
+        "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip",
+        "sha256": "94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb"
+      }
+    }
+  },
+  "deno": {
+    "version": "2.9.8",
+    "format": "zip",
+    "binaries": {"deno": "**/deno"},
+    "platforms": {
+      "darwin-arm64": {
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-apple-darwin.zip",
+        "sha256": "9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e"
+      },
+      "darwin-amd64": {
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-apple-darwin.zip",
+        "sha256": "4b2f5edd2639b7470f034238b321d7002d8dfb4726d8558f52c17afac370eb2c"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-unknown-linux-gnu.zip",
+        "sha256": "d49596c20b9788cf8f5d8ddf644103d4bde56ed239753f0bdb92ba9361d51905"
+      },
+      "linux-amd64": {
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-unknown-linux-gnu.zip",
+        "sha256": "e890975bc2549807bbcc0b584ffafda72cc7c93349dd99c80483dd784f6c4609"
+      }
+    }
+  },
+  "uv": {
+    "version": "0.13.10",
+    "format": "tar",
+    "binaries": {"uv": "**/uv", "uvx": "**/uvx"},
+    "platforms": {
+      "darwin-arm64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-apple-darwin.tar.gz",
+        "sha256": "e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d"
+      },
+      "darwin-amd64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-apple-darwin.tar.gz",
+        "sha256": "153e03197588204c04fc4c81cc4bafbfa4280222a385e4ee36a87aeec0ae63b4"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2"
+      },
+      "linux-amd64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
+      }
+    }
+  },
+  "poetry": {
+    "version": "2.5.2",
+    "format": "uv_tool"
+  },
+  "cargo-zigbuild": {
+    "version": "0.24.1",
+    "format": "tar",
+    "binaries": {"cargo-zigbuild": "**/cargo-zigbuild"},
+    "platforms": {
+      "darwin-arm64": {
+        "url": "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.24.1/cargo-zigbuild-aarch64-apple-darwin.tar.xz",
+        "sha256": "e38d2a30aa8f4c27bf9e3ced266aae1f47e4dbd6be939852ec07d8662eec408e"
+      },
+      "darwin-amd64": {
+        "url": "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.24.1/cargo-zigbuild-x86_64-apple-darwin.tar.xz",
+        "sha256": "9f047b1a0f97efbfef64919d7c25e33304a4448b832cde12f6588c4f11489877"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.24.1/cargo-zigbuild-aarch64-unknown-linux-gnu.tar.xz",
+        "sha256": "70bb4c9cc71a6d16211b9079996e3cd588671053312adeff4d043499ed887601"
+      },
+      "linux-amd64": {
+        "url": "https://github.com/rust-cross/cargo-zigbuild/releases/download/v0.24.1/cargo-zigbuild-x86_64-unknown-linux-gnu.tar.xz",
+        "sha256": "32581c8e13f27a807bb244aaaac870522f5b51263c766cf77b1a99771ce9fa5c"
+      }
+    }
+  },
+  "makeself": {
+    "version": "2.7.1",
+    "format": "makeself",
+    "binaries": {"makeself": "**/makeself.sh"},
+    "platforms": {
+      "any": {
+        "url": "https://github.com/megastep/makeself/releases/download/release-2.7.1/makeself-2.7.1.run",
+        "sha256": "42f51a114ff671623e689ac4b74c444e9fc5bf8906dd88c82dc9e04e0b3938d1"
+      }
+    }
+  }
+}

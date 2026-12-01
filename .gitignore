@@ -1,4 +1,5 @@
 .schema-assets/
+.tools/
 node_modules/
 dist/
 !internal/pipe/dist

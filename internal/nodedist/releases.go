@@ -29,11 +29,18 @@ var Releases = sync.OnceValue(func() map[string]map[string]string {
 func lookupSHA(version, archiveName string) (string, error) {
 	files, ok := Releases()[version]
 	if !ok {
-		return "", fmt.Errorf("nodedist: no embedded entry for %s; run `task nodedist:releases:generate` (or update goreleaser)", version)
+		return "", fmt.Errorf(
+			"nodedist: no embedded entry for %s; run scripts/gen-node-releases.sh, or update go-publisher",
+			version,
+		)
 	}
 	sha, ok := files[archiveName]
 	if !ok {
-		return "", fmt.Errorf("nodedist: no embedded SHA for %s/%s; run `task nodedist:releases:generate` (or update goreleaser)", version, archiveName)
+		return "", fmt.Errorf(
+			"nodedist: no embedded SHA for %s/%s; run scripts/gen-node-releases.sh, or update go-publisher",
+			version,
+			archiveName,
+		)
 	}
 	return sha, nil
 }

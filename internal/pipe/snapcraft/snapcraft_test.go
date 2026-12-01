@@ -93,6 +93,7 @@ func TestRunPipe(t *testing.T) {
 	if os.Getenv("SKIP_SNAP") == "true" {
 		t.Skip("SKIP_SNAP=true")
 	}
+	testlib.OnlyOnLinux(t, "snapcraft only works on linux")
 	testlib.CheckPath(t, "snapcraft")
 	folder := t.TempDir()
 	dist := filepath.Join(folder, "dist")
