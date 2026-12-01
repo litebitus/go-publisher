@@ -4,6 +4,8 @@ Each release is tagged `action/vX.Y.Z`, and its major tag, such as `action/v1`, 
 
 ## Unreleased
 
+## v1.1.1 — 2026-12-01
+
 - Installs go-publisher v0.1.1, whose `release --combine` runs with the parts in `dist/` whether or not the repo ignores it.
 
 ## v1.1.0 — 2026-12-01
