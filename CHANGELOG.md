@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.1.1 — 2026-12-01
+
 - Releases
   - Files in the dist directory leave the git state clean, so `release --combine` runs with the parts in `dist/` whether or not the repo ignores it.
 - Healthcheck
