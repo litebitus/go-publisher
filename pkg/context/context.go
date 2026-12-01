@@ -101,6 +101,7 @@ type Context struct {
 	Snapshot          bool
 	FailFast          bool
 	Partial           bool
+	ReleasePart       bool
 	SingleTarget      bool
 	SkipTokenCheck    bool
 	Clean             bool

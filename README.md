@@ -7,6 +7,7 @@ Builds and publishes releases of Go projects, monorepo modules on prefixed tags 
 - Everything GoReleaser's open-source edition does: builds, archives, checksums, releases on GitHub, GitLab and Gitea, packages and package managers, container images, signing and SBOMs.
 - A GoReleaser configuration works once it is named `.gopublisher.yml`: the same `version: 2` schema, with GoReleaser's `GORELEASER_*` environment variables named `GO_PUBLISHER_*`.
 - `git.tag_prefix` releases a module from its own prefixed tags, such as `mock-module/v1.2.3`, beside the repository's other tags: the current and previous tags carry the prefix, and the version is the tag without it.
+- A release can be built in parts, one per target on runners of its own, and published from one: `release --part` and `release --combine`.
 - A GoReleaser Pro configuration runs with its Pro-only features ignored.
 
 The design, the configuration and its versions are in [docs/design.md](docs/design.md).

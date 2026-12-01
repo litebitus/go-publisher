@@ -5,6 +5,7 @@ import (
 	"cmp"
 	"errors"
 	"os"
+	"path/filepath"
 	"runtime"
 	"slices"
 	"strings"
@@ -19,6 +20,16 @@ func (Pipe) String() string                 { return "partial" }
 func (Pipe) Skip(ctx *context.Context) bool { return !ctx.Partial }
 
 func (Pipe) Run(ctx *context.Context) error {
+	if err := setTarget(ctx); err != nil {
+		return err
+	}
+	if ctx.ReleasePart {
+		ctx.Config.Dist = filepath.Join(ctx.Config.Dist, ctx.PartialTarget)
+	}
+	return nil
+}
+
+func setTarget(ctx *context.Context) error {
 	if t := os.Getenv("TARGET"); t != "" {
 		ctx.PartialTarget = t
 		return nil

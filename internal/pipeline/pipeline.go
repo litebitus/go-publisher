@@ -3,6 +3,7 @@ package pipeline
 
 import (
 	"fmt"
+	"slices"
 
 	"github.com/litebitus/go-publisher/internal/pipe/announce"
 	"github.com/litebitus/go-publisher/internal/pipe/archive"
@@ -35,6 +36,7 @@ import (
 	"github.com/litebitus/go-publisher/internal/pipe/prebuild"
 	"github.com/litebitus/go-publisher/internal/pipe/publish"
 	"github.com/litebitus/go-publisher/internal/pipe/release"
+	"github.com/litebitus/go-publisher/internal/pipe/releaseparts"
 	"github.com/litebitus/go-publisher/internal/pipe/reportsizes"
 	"github.com/litebitus/go-publisher/internal/pipe/sbom"
 	"github.com/litebitus/go-publisher/internal/pipe/scoop"
@@ -58,10 +60,8 @@ type Piper interface {
 	Run(ctx *context.Context) error
 }
 
-// BuildPipeline contains all build-related pipe implementations in order.
-//
 //nolint:gochecknoglobals
-var BuildPipeline = []Piper{
+var setupPipes = []Piper{
 	// set default dist folder and remove it if `--clean` is set
 	dist.CleanPipe{},
 	// load and validate environment variables
@@ -78,6 +78,10 @@ var BuildPipeline = []Piper{
 	snapshot.Pipe{},
 	// check that the SCM token can publish a release before spending time building
 	release.Preflight{},
+}
+
+//nolint:gochecknoglobals
+var buildPipes = []Piper{
 	// run global hooks before build
 	before.Pipe{},
 	// ensure ./dist exists and is empty
@@ -108,36 +112,40 @@ var BuildPipeline = []Piper{
 	notary.MacOS{},
 }
 
-// BuildCmdPipeline is the pipeline run by go-publisher build.
-//
 //nolint:gochecknoglobals
-var BuildCmdPipeline = append(
-	BuildPipeline,
-	reportsizes.Pipe{},
-	metadata.ArtifactsPipe{},
-)
-
-// Pipeline contains all pipe implementations in order.
-//
-//nolint:gochecknoglobals
-var Pipeline = append(
-	BuildPipeline,
-	// builds the release changelog
-	changelog.Pipe{},
+var targetPackagePipes = []Piper{
 	// archive in tar.gz, zip or binary (which does no archiving at all)
 	archive.Pipe{},
-	// archive the source code using git-archive
-	sourcearchive.Pipe{},
 	// archive via fpm (deb, rpm) using "native" go impl
 	nfpm.Pipe{},
-	// create source RPMs
-	srpm.Pipe{},
 	// create makeself self-extracting archives
 	makeself.Pipe{},
 	// archive via snapcraft (snap)
 	snapcraft.Pipe{},
 	// create flatpak bundles
 	flatpak.Pipe{},
+}
+
+//nolint:gochecknoglobals
+var combineSetupPipes = []Piper{
+	// setup metadata options
+	metadata.Pipe{},
+	// read the artifacts of every release part in the dist directory
+	releaseparts.CombinePipe{},
+	// creates a metadata.json files in the dist directory
+	metadata.MetaPipe{},
+	// writes the actual config (with defaults et al set) to dist
+	effectiveconfig.Pipe{},
+}
+
+//nolint:gochecknoglobals
+var publishPipes = []Piper{
+	// builds the release changelog
+	changelog.Pipe{},
+	// archive the source code using git-archive
+	sourcearchive.Pipe{},
+	// create source RPMs
+	srpm.Pipe{},
 	// create SBOMs of artifacts
 	sbom.Pipe{},
 	// checksums of the files
@@ -175,4 +183,38 @@ var Pipeline = append(
 	metadata.ArtifactsPipe{},
 	// announce releases
 	announce.Pipe{},
+}
+
+// BuildPipeline contains all build-related pipe implementations in order.
+//
+//nolint:gochecknoglobals
+var BuildPipeline = slices.Concat(setupPipes, buildPipes)
+
+// BuildCmdPipeline is the pipeline run by go-publisher build.
+//
+//nolint:gochecknoglobals
+var BuildCmdPipeline = slices.Concat(
+	BuildPipeline,
+	[]Piper{reportsizes.Pipe{}, metadata.ArtifactsPipe{}},
 )
+
+// Pipeline contains all pipe implementations in order.
+//
+//nolint:gochecknoglobals
+var Pipeline = slices.Concat(BuildPipeline, targetPackagePipes, publishPipes)
+
+// PartPipeline is the pipeline run by go-publisher release --part: it builds
+// and packages one target into its own directory of dist.
+//
+//nolint:gochecknoglobals
+var PartPipeline = slices.Concat(
+	BuildPipeline,
+	targetPackagePipes,
+	[]Piper{metadata.ArtifactsPipe{}},
+)
+
+// CombinePipeline is the pipeline run by go-publisher release --combine: it
+// reads the parts in dist and publishes them as one release.
+//
+//nolint:gochecknoglobals
+var CombinePipeline = slices.Concat(setupPipes, combineSetupPipes, publishPipes)

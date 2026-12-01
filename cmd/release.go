@@ -2,6 +2,7 @@ package cmd
 
 import (
 	stdctx "context"
+	"errors"
 	"fmt"
 	"runtime"
 	"time"
@@ -35,6 +36,8 @@ type releaseOpts struct {
 	draft             bool
 	failFast          bool
 	clean             bool
+	part              bool
+	combine           bool
 	deprecated        bool
 	parallelism       int
 	timeout           time.Duration
@@ -76,6 +79,20 @@ func newReleaseCmd() *releaseCmd {
 	cmd.Flags().BoolVar(&root.opts.draft, "draft", false, "Whether to set the release to draft. Overrides release.draft in the configuration file")
 	cmd.Flags().BoolVar(&root.opts.failFast, "fail-fast", false, "Whether to abort the release publishing on the first error")
 	cmd.Flags().BoolVar(&root.opts.clean, "clean", false, "Removes the 'dist' directory")
+	cmd.Flags().BoolVar(
+		&root.opts.part,
+		"part",
+		false,
+		"Build and package one target, the one TARGET names or else the runner's, into dist/<target>, publishing nothing",
+	)
+	cmd.Flags().BoolVar(
+		&root.opts.combine,
+		"combine",
+		false,
+		"Publish the release parts in dist, each made by --part, as one release",
+	)
+	cmd.MarkFlagsMutuallyExclusive("part", "combine")
+	cmd.MarkFlagsMutuallyExclusive("combine", "clean")
 	cmd.Flags().IntVarP(&root.opts.parallelism, "parallelism", "p", 0, "Amount tasks to run concurrently (default: number of CPUs)")
 	_ = cmd.RegisterFlagCompletionFunc("parallelism", cobra.NoFileCompletions)
 	cmd.Flags().DurationVar(&root.opts.timeout, "timeout", time.Hour, "Timeout to the entire release process")
@@ -111,7 +128,7 @@ func releaseProject(parent stdctx.Context, options releaseOpts) error {
 	if err := setupReleaseContext(ctx, options); err != nil {
 		return decorateWithCtxErr(ctx, err, "release", after(start))
 	}
-	for _, pipe := range pipeline.Pipeline {
+	for _, pipe := range releasePipeline(options) {
 		if err := skip.Maybe(
 			pipe,
 			logging.Log(
@@ -127,6 +144,21 @@ func releaseProject(parent stdctx.Context, options releaseOpts) error {
 	log.Infof(boldStyle.Render(fmt.Sprintf("release succeeded after %s", after(start))))
 	return nil
 }
+
+func releasePipeline(options releaseOpts) []pipeline.Piper {
+	switch {
+	case options.part:
+		return pipeline.PartPipeline
+	case options.combine:
+		return pipeline.CombinePipeline
+	default:
+		return pipeline.Pipeline
+	}
+}
+
+var errPartUniversalBinaries = errors.New(
+	"release --part builds one target, and a universal binary joins several: remove universal_binaries to release in parts",
+)
 
 func setupReleaseContext(ctx *context.Context, options releaseOpts) error {
 	ctx.Action = context.ActionRelease
@@ -145,6 +177,15 @@ func setupReleaseContext(ctx *context.Context, options releaseOpts) error {
 	ctx.Snapshot = options.snapshot
 	ctx.FailFast = options.failFast
 	ctx.Clean = options.clean
+
+	if options.part {
+		if len(ctx.Config.UniversalBinaries) > 0 {
+			return errPartUniversalBinaries
+		}
+		ctx.Partial = true
+		ctx.ReleasePart = true
+		ctx.SkipTokenCheck = true
+	}
 
 	if options.draft {
 		ctx.Config.Release.Draft = true

@@ -67,6 +67,20 @@ The configuration format and go-publisher carry separate versions. The format's 
 - With no tag starting with the prefix, the run is refused, naming the prefix.
 - Without `tag_prefix`, every tag is the project's.
 
+## Release in parts
+
+A release can be built in parts, one per target on runners of its own, and published from one, so its targets build at the same time:
+
+| Command | Runs | Does |
+|---|---|---|
+| `release --part` | once per target | builds and packages one target, the one `TARGET` names or else the runner's, into `dist/<target>/` with that part's `metadata.json` and `artifacts.json`, and publishes nothing |
+| `release --combine` | once, with every part in `dist/` | reads the parts' artifacts, makes what spans the targets, and publishes the release |
+
+- A part makes its target's binaries, archives, Linux packages and makeself, snap and flatpak bundles. The combine makes the changelog, the source archive, SBOMs, checksums, signatures, package manager manifests and container images.
+- The combine refuses a `dist/` with no part, a directory in it that is not a part, a part made from another tag or commit, a file a part lists but does not hold, and two parts holding a release file of the same name.
+- `--part` refuses `universal_binaries`, which join several targets' binaries.
+- `--combine` does not take `--clean`, which would remove the parts.
+
 ## Distribution
 
 - Binaries for Linux and macOS, `amd64` and `arm64`, attached to each release.

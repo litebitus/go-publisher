@@ -2,6 +2,7 @@ package partial
 
 import (
 	"fmt"
+	"path/filepath"
 	"runtime"
 	"testing"
 
@@ -36,6 +37,18 @@ func TestRun(t *testing.T) {
 		t.Setenv("TARGET", "windows_arm64")
 		require.NoError(t, pipe.Run(ctx))
 		require.Equal(t, "windows_arm64", ctx.PartialTarget)
+		require.Equal(t, "dist", ctx.Config.Dist)
+	})
+	t.Run("release part", func(t *testing.T) {
+		ctx := testctx.WrapWithCfg(t.Context(), config.Project{
+			Dist: "dist",
+		}, testctx.Partial)
+		ctx.ReleasePart = true
+
+		t.Setenv("TARGET", "linux_arm64")
+		require.NoError(t, pipe.Run(ctx))
+		require.Equal(t, "linux_arm64", ctx.PartialTarget)
+		require.Equal(t, filepath.Join("dist", "linux_arm64"), ctx.Config.Dist)
 	})
 	t.Run("no target", func(t *testing.T) {
 		ctx := testctx.WrapWithCfg(t.Context(), config.Project{

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Releases
+  - `release --part` builds and packages one target into `dist/<target>/`, and `release --combine` publishes every part in `dist/` as one release, so a release's targets build on runners of their own at the same time.
 - Git
   - With `git.tag_prefix`, a `dockers_v2` image's default version and the Go module proxy's `go get` use the tag without the prefix.
 
