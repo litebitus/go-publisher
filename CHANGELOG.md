@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.1.0 — 2026-12-01
+
 - Releases
   - `release --part` builds and packages one target into `dist/<target>/`, and `release --combine` publishes every part in `dist/` as one release, so a release's targets build on runners of their own at the same time.
 - Git
