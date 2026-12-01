@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Releases
+  - Files in the dist directory leave the git state clean, so `release --combine` runs with the parts in `dist/` whether or not the repo ignores it.
 - Healthcheck
   - A rust build is checked for `cargo-zigbuild` and `zig` only when its `command` is `zigbuild`, and `build.DependingBuilder`'s `Dependencies` takes the build it is asked about.
 

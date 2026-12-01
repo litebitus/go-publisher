@@ -32,7 +32,7 @@ func TestBuildDependencies(t *testing.T) {
 			{Builder: "bun"},
 			{Builder: "deno"},
 			{Builder: "go"},
-			{Builder: "rust"},
+			{Builder: "rust", Command: "zigbuild"},
 			{Builder: "zig"},
 			{Builder: "node"},
 		},

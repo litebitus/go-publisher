@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -15,6 +16,7 @@ import (
 	"github.com/caarlos0/log"
 	"github.com/litebitus/go-publisher/internal/git"
 	"github.com/litebitus/go-publisher/internal/pipe"
+	"github.com/litebitus/go-publisher/internal/pipe/dist"
 	"github.com/litebitus/go-publisher/internal/skips"
 	"github.com/litebitus/go-publisher/internal/tmpl"
 	"github.com/litebitus/go-publisher/internal/version"
@@ -208,7 +210,8 @@ func validate(ctx *context.Context) error {
 
 // CheckDirty returns an error if the current git repository is dirty.
 func CheckDirty(ctx *context.Context) error {
-	out, err := git.Run(ctx, "status", "--porcelain")
+	distDir := filepath.ToSlash(cmp.Or(ctx.Config.Dist, dist.DefaultDir))
+	out, err := git.Run(ctx, "status", "--porcelain", "--", ".", ":(exclude)"+distDir)
 	if strings.TrimSpace(out) != "" || err != nil {
 		return ErrDirty{status: out}
 	}

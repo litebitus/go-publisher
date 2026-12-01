@@ -10,6 +10,9 @@ import (
 	"github.com/litebitus/go-publisher/pkg/context"
 )
 
+// DefaultDir is the distribution directory when the configuration names none.
+const DefaultDir = "dist"
+
 // CleanPipe cleans the distribution directory.
 type CleanPipe struct{}
 
@@ -29,7 +32,7 @@ type Pipe struct{}
 func (Pipe) String() string { return "ensuring distribution directory" }
 func (Pipe) Default(ctx *context.Context) error {
 	if ctx.Config.Dist == "" {
-		ctx.Config.Dist = "dist"
+		ctx.Config.Dist = DefaultDir
 	}
 	return nil
 }

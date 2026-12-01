@@ -2,6 +2,7 @@ package git
 
 import (
 	"bytes"
+	"cmp"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -242,6 +243,25 @@ func TestDirty(t *testing.T) {
 		testlib.AssertSkipped(t, Pipe{}.Run(ctx))
 		require.True(t, ctx.Git.Dirty)
 	})
+}
+
+func TestFilesInTheDistDirectoryAreNotDirty(t *testing.T) {
+	for name, dist := range map[string]string{"default": "", "configured": "mock-dist"} {
+		t.Run(name, func(t *testing.T) {
+			testlib.Mktmp(t)
+			testlib.GitInit(t)
+			testlib.GitCommit(t, "commit1")
+			ctx := testctx.WrapWithCfg(t.Context(), config.Project{Dist: dist})
+			partDir := filepath.Join(cmp.Or(dist, "dist"), "mock-target")
+			require.NoError(t, os.MkdirAll(partDir, 0o755))
+			require.NoError(t, os.WriteFile(filepath.Join(partDir, "artifacts.json"), []byte("[]"), 0o644))
+
+			require.NoError(t, CheckDirty(ctx))
+
+			require.NoError(t, os.WriteFile("mock-source.go", []byte("package mock"), 0o644))
+			require.ErrorContains(t, CheckDirty(ctx), "mock-source.go")
+		})
+	}
 }
 
 func TestRemoteURLContainsWithUsernameAndToken(t *testing.T) {

@@ -80,6 +80,7 @@ A release can be built in parts, one per target on runners of its own, and publi
 - The combine refuses a `dist/` with no part, a directory in it that is not a part, a part made from another tag or commit, a file a part lists but does not hold, and two parts holding a release file of the same name.
 - `--part` refuses `universal_binaries`, which join several targets' binaries.
 - `--combine` does not take `--clean`, which would remove the parts.
+- Files in the dist directory leave the git state clean: they are go-publisher's own output, and the combine starts with the parts there.
 
 ## Distribution
 
