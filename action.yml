@@ -18,7 +18,7 @@ runs:
     - name: Install go-publisher
       shell: bash
       env:
-        VERSION: v0.0.3
+        VERSION: v0.1.0
         RUNNER_OS_NAME: ${{ runner.os }}
         RUNNER_ARCHITECTURE: ${{ runner.arch }}
       run: bash "${{ github.action_path }}/scripts/install-go-publisher.sh"
